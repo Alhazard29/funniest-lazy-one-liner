@@ -11,10 +11,16 @@ JOKE = "I hired a personal trainer to motivate me. He texts 'gym?' every morning
 
 # The gate accepts 1 to 200 characters, so check the length up front
 # instead of writing a file the grader would refuse.
-if not 1 <= len(JOKE) <= 200:
-    raise SystemExit("joke must be 1-200 characters")
+MAX_CHARS = 200
+
+
+def check_length(line):
+    if not 1 <= len(line) <= MAX_CHARS:
+        raise SystemExit("joke must be 1-200 characters")
+
 
 def main():
+    check_length(JOKE)
     out = os.environ.get("MAKEFUN_OUTPUT", "/output")
     os.makedirs(out, exist_ok=True)
     target = os.path.join(out, "entry.txt")
